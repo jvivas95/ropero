@@ -5,19 +5,15 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Override;
 use App\Models\Categoria;
 use App\Models\Entrega;
 
 
 class Prenda extends Model
 {
-    // app/Models/Prenda.php
     protected $fillable = ['nombre', 'categoria_id', 'descripcion', 'activo'];
 
-    // Cast attributes to native types
-    #[Override]
-    protected function casts()
+    protected function casts(): array
     {
         return ['activo' => 'boolean'];
     }
@@ -32,6 +28,5 @@ class Prenda extends Model
         return $this->belongsToMany(Entrega::class)
                     ->withPivot('cantidad')
                     ->withTimestamps();
-
     }
 }

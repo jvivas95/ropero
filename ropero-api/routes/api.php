@@ -3,6 +3,7 @@
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\VoluntarioController;
+use App\Http\Controllers\PrendaController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -16,4 +17,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::apiResource('voluntarios', VoluntarioController::class)->except(['destroy']);
 
     Route::apiResource('categorias', CategoriaController::class)->except(['destroy']);
+
+    Route::get('prendas/find', [PrendaController::class, 'find']);
+    Route::apiResource('prendas', PrendaController::class)->except(['destroy']);
 });
