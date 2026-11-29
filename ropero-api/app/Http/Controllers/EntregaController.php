@@ -42,11 +42,11 @@ class EntregaController extends Controller
                 'entregada_en' => $data['entregada_en'],
             ]);
 
-            $lineas = collect($data['items'])->map(fn($item) => [
+            $pivot = collect($data['items'])->mapWithKeys(fn($item) => [
                 $item['prenda_id'] => ['cantidad' => $item['cantidad']]
-            ]);
+            ])->all();
 
-            $entrega->prendas()->attach($lineas->all());
+            $entrega->prendas()->attach($pivot);
 
             return $entrega;
         });
@@ -69,10 +69,10 @@ class EntregaController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateEntregaRequest $request, Entrega $entrega)
-    {
-        //
-    }
+    // public function update(UpdateEntregaRequest $request, Entrega $entrega)
+    // {
+    //     //
+    // }
 
     /**
      * Remove the specified resource from storage.
