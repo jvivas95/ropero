@@ -5,10 +5,17 @@ use App\Http\Controllers\EntregaController;
 use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\VoluntarioController;
 use App\Http\Controllers\PrendaController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+Route::post('login', [AuthController::class, 'login']);
+
 Route::middleware(['auth:sanctum'])->group(function () {
+
+    Route::post('logout', [AuthController::class, 'logout']);
+    Route::post('change-password', [AuthController::class, 'changePassword']);
+
     Route::get('/user', fn (Request $request) => $request->user());
 
     Route::get('personas/find', [PersonaController::class, 'find']);
