@@ -6,16 +6,23 @@ use App\Http\Requests\StoreEntregaRequest;
 use App\Http\Requests\UpdateEntregaRequest;
 use App\Http\Resources\EntregaResource;
 use App\Models\Entrega;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class EntregaController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         // Obtain all "entregas"
-        $entregas = Entrega::all();
+        $entregas = Entrega::with(['persona', 'voluntario', 'prendas.categoria'])
+            // Optional filter: delivery history of one person
+            ->when($request->filled('persona_id'), fn($q) =>
+                $q->where('persona_id', $request->input('persona_id')))
+            ->latest('entregada_en')
+            ->paginate(20);
 
         return EntregaResource::collection($entregas);
     }
@@ -25,7 +32,28 @@ class EntregaController extends Controller
      */
     public function store(StoreEntregaRequest $request)
     {
-        //
+        $data = $request->validated();
+
+        // All or nothing: if any of the inserts fail, rollback everything
+        $entrega = DB::transaction(function () use ($data) {
+            $entrega = Entrega::create([
+                'persona_id' => $data['persona_id'],
+                'voluntario_id' => $data['voluntario_id'],
+                'entregada_en' => $data['entregada_en'],
+            ]);
+
+            $lineas = collect($data['items'])->map(fn($item) => [
+                $item['prenda_id'] => ['cantidad' => $item['cantidad']]
+            ]);
+
+            $entrega->prendas()->attach($lineas->all());
+
+            return $entrega;
+        });
+
+        return new EntregaResource(
+            $entrega->load(['persona', 'voluntario', 'prendas.categoria'])
+            );
     }
 
     /**
@@ -33,7 +61,9 @@ class EntregaController extends Controller
      */
     public function show(Entrega $entrega)
     {
-        //
+        return new EntregaResource(
+            $entrega->load(['persona', 'voluntario', 'prendas.categoria'])
+        );
     }
 
     /**

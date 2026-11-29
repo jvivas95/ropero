@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\EntregaController;
 use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\VoluntarioController;
 use App\Http\Controllers\PrendaController;
@@ -20,4 +21,6 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
     Route::get('prendas/find', [PrendaController::class, 'find']);
     Route::apiResource('prendas', PrendaController::class)->except(['destroy']);
+
+    Route::apiResource('entregas', EntregaController::class)->only(['index', 'store', 'show']);
 });

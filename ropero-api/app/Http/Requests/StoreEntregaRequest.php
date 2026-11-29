@@ -29,6 +29,7 @@ class StoreEntregaRequest extends FormRequest
             'entregada_en' => ['required', 'date', 'before_or_equal:now'],
             'items' => ['required', 'array', 'min:1'],
             'items.*.prenda_id' => ['required', 'distinct', Rule::exists('prendas', 'id')->where('activo', true)],
+            'items.*.cantidad' => ['required', 'integer', 'min:1', 'max:50'],
 
         ];
     }
