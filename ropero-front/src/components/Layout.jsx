@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 const links = [
   ['/personas', 'Personas'],
   ['/categorias', 'Categorias'],
+  ['/prendas', 'Prendas'],
 ];
 
 export default function Layout() {
