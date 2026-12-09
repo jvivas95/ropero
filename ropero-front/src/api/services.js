@@ -16,13 +16,13 @@ export const authApi = {
   login: (credentials) => request('/login', { method: 'POST', body: credentials }),
   logout: () => request('/logout', { method: 'POST' }),
   me: () => request('/user'),
-  changePassword: (body) => request('/password', { method: 'PUT', body }),
+  changePassword: (body) => request('/change-password', { method: 'POST', body }),
 };
 
 export const personasApi = {
   ...crud('/personas'),
   // GET /personas/search?nombre=&apellido=&telefono=&page=
-  search: (params) => request('/personas/search', { params }),
+  search: (params) => request('/personas/find', { params }),
 };
 
 export const voluntariosApi = {

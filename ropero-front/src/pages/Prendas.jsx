@@ -81,7 +81,6 @@ export default function Prendas() {
                 <td>{p.descripcion}</td>
                 <td className="row-actions">
                   <button className="btn" onClick={() => setEditing(p)}>Editar</button>
-                  <button className="btn btn-danger" onClick={() => onDelete(p)}>Eliminar</button>
                 </td>
               </tr>
             ))}

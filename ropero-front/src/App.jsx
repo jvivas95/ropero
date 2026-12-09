@@ -9,6 +9,7 @@ import Voluntarios  from './pages/Voluntarios';
 import NuevaEntrega  from './pages/NuevaEntrega';
 import Entregas  from './pages/Entregas';
 import PersonaDetalle  from './pages/PersonaDetalle';
+import CambiarPassword  from './pages/CambiarPassword';
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/entregas/nueva" element={<NuevaEntrega />} />
           <Route path="/personas/:id" element={<PersonaDetalle />} />
           <Route path="/entregas" element={<Entregas />} />
+          <Route path="/password" element={<CambiarPassword />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
