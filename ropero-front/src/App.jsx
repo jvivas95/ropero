@@ -7,6 +7,8 @@ import Categorias from './pages/Categorias';
 import Prendas from './pages/Prendas';
 import Voluntarios  from './pages/Voluntarios';
 import NuevaEntrega  from './pages/NuevaEntrega';
+import Entregas  from './pages/Entregas';
+import PersonaDetalle  from './pages/PersonaDetalle';
 
 export default function App() {
   return (
@@ -20,6 +22,8 @@ export default function App() {
           <Route path="/prendas" element={<Prendas />} />
           <Route path="/voluntarios" element={<Voluntarios />} />
           <Route path="/entregas/nueva" element={<NuevaEntrega />} />
+          <Route path="/personas/:id" element={<PersonaDetalle />} />
+          <Route path="/entregas" element={<Entregas />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
