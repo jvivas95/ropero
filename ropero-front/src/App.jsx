@@ -5,6 +5,7 @@ import Login from './pages/Login';
 import Personas from './pages/Personas';
 import Categorias from './pages/Categorias';
 import Prendas from './pages/Prendas';
+import Voluntarios  from './pages/Voluntarios';
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
           <Route path="/personas" element={<Personas />} />
           <Route path="/categorias" element={<Categorias />} />
           <Route path="/prendas" element={<Prendas />} />
+          <Route path="/voluntarios" element={<Voluntarios />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

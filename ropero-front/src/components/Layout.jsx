@@ -5,6 +5,7 @@ const links = [
   ['/personas', 'Personas'],
   ['/categorias', 'Categorias'],
   ['/prendas', 'Prendas'],
+  ['/voluntarios', 'Voluntarios'],
 ];
 
 export default function Layout() {
