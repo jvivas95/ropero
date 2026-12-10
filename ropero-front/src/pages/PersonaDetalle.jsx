@@ -69,7 +69,7 @@ export default function PersonaDetalle() {
           {entregas.map((e) => (
             <article className="card" key={e.id}>
               <header className="entrega-head">
-                <strong>{formatDateTime(e.fecha ?? e.created_at)}</strong>
+                <strong>{formatDateTime(e.entregada_en ?? e.fecha ?? e.created_at)}</strong>
                 <span className="muted">Atendió: {e.voluntario?.nombre ?? '—'} · {entregaTotal(e)} prendas</span>
               </header>
               <ul className="lineas">

@@ -20,7 +20,7 @@ export function inputToApi(value) {
 // Normaliza las líneas de una entrega: acepta prendas con pivot.cantidad,
 // o un array "lineas" / "prendas" con cantidad directa
 export function entregaLineas(entrega) {
-  const raw = entrega.prendas ?? entrega.lineas ?? [];
+  const raw = entrega.items ?? entrega.prendas ?? entrega.lineas ?? [];
   return raw.map((l) => ({
     id: l.prenda_id ?? l.id,
     nombre: l.nombre ?? l.prenda?.nombre ?? `Prenda ${l.prenda_id ?? l.id}`,

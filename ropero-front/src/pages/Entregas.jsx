@@ -45,7 +45,7 @@ export default function Entregas() {
             )}
             {!loading && items.map((e) => (
               <tr key={e.id}>
-                <td>{formatDateTime(e.fecha ?? e.created_at)}</td>
+                <td>{formatDateTime(e.entregada_en ?? e.fecha ?? e.created_at)}</td>
                 <td>
                   {e.persona ? <Link to={`/personas/${e.persona.id}`}>{nombreCompleto(e.persona)}</Link> : '—'}
                 </td>

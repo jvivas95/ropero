@@ -89,8 +89,8 @@ export default function NuevaEntrega() {
       await entregasApi.create({
         persona_id: persona.id,
         voluntario_id: Number(voluntarioId),
-        fecha: inputToApi(fecha),
-        prendas: lineas,
+        entregada_en: inputToApi(fecha),
+        items: lineas,
       });
       navigate(`/personas/${persona.id}`);
     } catch (err) {
@@ -130,7 +130,7 @@ export default function NuevaEntrega() {
               ))}
             </select>
           </Field>
-          <Field label="Fecha y hora" error={errors.fecha}>
+          <Field label="Fecha y hora" error={errors.entregada_en}>
             <input type="datetime-local" value={fecha} onChange={(e) => setFecha(e.target.value)} required />
           </Field>
         </div>
@@ -166,7 +166,7 @@ export default function NuevaEntrega() {
               ))}
             </ul>
           )}
-          {errors.prendas && <small className="field-error">{errors.prendas[0]}</small>}
+          {errors.items && <small className="field-error">{errors.items[0]}</small>}
           <p className="total">Total: {total} {total === 1 ? 'prenda' : 'prendas'}</p>
         </div>
 
